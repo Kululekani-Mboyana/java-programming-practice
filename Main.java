@@ -2,44 +2,28 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 void main() {
 
-    StudentManagementSystem sms = new StudentManagementSystem();
 
-    System.out.println("===== ALL STUDENTS =====");
-    sms.displayAllStudents();
+    LinkedList<Integer> list = new LinkedList<>();
 
-    System.out.println("\n===== SEARCH STUDENT =====");
+    list.addLast(10);
+    list.addLast(20);
+    list.addLast(30);
+    list.addLast(40);
+    list.addLast(50);
 
-    Student student = sms.searchStudent(333);
+    System.out.println("Original list:");
+    list.display();
 
-    if(student != null) {
-        System.out.println(student);
-    } else {
-        System.out.println("Student not found.");
-    }
+    System.out.println("\nRemoved: " + list.removeAt(0));
+    list.display();
 
-    System.out.println("\n===== SEARCH NON-EXISTING STUDENT =====");
+    System.out.println("\nRemoved: " + list.removeAt(2));
+    list.display();
 
-    Student student2 = sms.searchStudent(999);
+    System.out.println("\nRemoved: " + list.removeAt(list.size() - 1));
+    list.display();
 
-    if(student2 != null) {
-        System.out.println(student2);
-    } else {
-        System.out.println("Student not found.");
-    }
-
-    System.out.println("\n===== TOP STUDENT =====");
-
-    Student topStudent = sms.findTopStudent();
-
-    if(topStudent != null) {
-        System.out.println(topStudent);
-    } else {
-        System.out.println("No students available.");
-    }
-
-    System.out.println("\n===== CLASS AVERAGE =====");
-
-    System.out.println("Class average: " + sms.calculateClassAverage());
-
+    System.out.println("\nInvalid removal:");
+    System.out.println(list.removeAt(-1));
+    list.display();
 }
-
